@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17243b">
+  <meta name="description" content="분당우리교회 고등부 온라인 주보. 예배와 말씀, 찬양과 공동체의 소식을 매주 새롭게 전합니다.">
+  <title>WOORI HIGH | 고등부 온라인 주보</title>
+  <style>
+    :root {
+      --navy: #17243b;
+      --navy-2: #233653;
+      --ink: #202b3b;
+      --muted: #738096;
+      --paper: #f5f4ef;
+      --white: #fffefa;
+      --line: #e7e5dd;
+      --gold: #d5a85c;
+      --gold-pale: #f3e8d2;
+      --blue-pale: #e9eef4;
+      --radius: 22px;
+      --shadow: 0 12px 34px rgba(24, 35, 54, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      background: #e9e9e6;
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                   "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      letter-spacing: -.025em;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100svh;
+      margin: 0 auto;
+      background: var(--paper);
+      overflow: clip;
+      box-shadow: 0 0 36px rgba(20, 30, 45, .08);
+    }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(23, 36, 59, .96);
+      color: white;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .header-inner {
+      width: min(100% - 34px, 390px);
+      height: 62px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-size: 14px; font-weight: 850; letter-spacing: .14em; }
+    .brand span { color: var(--gold); }
+    .header-date { font-size: 12px; color: #d5dce6; }
+    .hero {
+      color: white;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(213,168,92,.2), transparent 30%),
+        linear-gradient(145deg, #17243b 0%, #243957 100%);
+      padding: 48px 22px 42px;
+      overflow: hidden;
+    }
+    .hero-inner { width: min(100%, 680px); margin: auto; }
+    .eyebrow {
+      color: #e0bd82; font-size: 11px; font-weight: 800;
+      letter-spacing: .22em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 13px 0 4px; font-size: clamp(38px, 10vw, 58px);
+      line-height: 1.04; letter-spacing: -.065em; font-weight: 900;
+    }
+    .church-name { color: #e6eaf0; font-size: 14px; margin-top: 12px; }
+    .hero-title {
+      margin: 27px 0 9px; font-size: clamp(20px, 5vw, 27px);
+      font-weight: 750; line-height: 1.35; letter-spacing: -.045em;
+    }
+    .service-meta { color: #d6deea; font-size: 13px; }
+    .service-meta b { color: #f1d7a8; font-weight: 700; }
+    .hero-actions { display: flex; gap: 9px; margin-top: 26px; flex-wrap: wrap; }
+    .hero-actions a {
+      padding: 10px 15px; border-radius: 999px; font-size: 12px;
+      font-weight: 750; background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .hero-actions a.primary { background: var(--gold); color: #202b3b; border-color: var(--gold); }
+    main { width: min(100% - 28px, 390px); margin: 22px auto 48px; }
+    .section { margin: 18px 0; }
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: end;
+      margin: 0 4px 12px;
+    }
+    .section-kicker {
+      display: block; color: var(--muted); font-size: 9px;
+      font-weight: 850; letter-spacing: .18em; margin-bottom: 3px;
+    }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.05em; line-height: 1.3; }
+    .section-date { color: var(--muted); font-size: 11px; }
+    .card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .scripture-card { position: relative; overflow: hidden; }
+    .scripture-card:after {
+      content: "“"; position: absolute; right: 15px; top: -25px;
+      color: #f0eadf; font: 150px Georgia, serif; line-height: 1;
+      pointer-events: none;
+    }
+    .scripture-ref {
+      display: inline-block; color: #8a642c; background: var(--gold-pale);
+      border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 800;
+      margin-bottom: 13px;
+    }
+    .verse-list { position: relative; z-index: 1; }
+    .verse {
+      display: grid; grid-template-columns: 23px 1fr; gap: 8px;
+      padding: 8px 0; border-top: 1px solid #f0eee8;
+      font-size: 13px; line-height: 1.8;
+    }
+    .verse:first-child { border-top: 0; }
+    .verse-num { color: #b18443; font-weight: 850; font-size: 12px; }
+    .worship-list { padding: 4px 20px; }
+    .worship-item {
+      display: grid; grid-template-columns: 42px 1fr; gap: 12px;
+      padding: 16px 0; border-bottom: 1px solid var(--line);
+    }
+    .worship-item:last-child { border-bottom: 0; }
+    .order-number {
+      width: 34px; height: 34px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: var(--blue-pale); color: var(--navy);
+      font-size: 12px; font-weight: 900;
+    }
+    .item-title { font-size: 14px; font-weight: 850; }
+    .item-detail { color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.55; }
+    .song-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .song {
+      min-height: 78px; border-radius: 17px; padding: 15px;
+      background: var(--navy); color: white; display: flex;
+      align-items: end; position: relative; overflow: hidden;
+      font-size: 13px; font-weight: 750; line-height: 1.4;
+    }
+    .song:before {
+      content: ""; position: absolute; width: 68px; height: 68px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 50%;
+      right: -15px; top: -22px;
+    }
+    .song:nth-child(2n) { background: #334763; }
+    .news-card { padding: 0; overflow: hidden; }
+    .news-top {
+      background: var(--gold-pale); padding: 17px 20px;
+      color: #78582b; font-size: 10px; font-weight: 850; letter-spacing: .15em;
+    }
+    .news-item { padding: 19px 20px; border-top: 1px solid var(--line); }
+    .news-item:first-of-type { border-top: 0; }
+    .news-item h3 { margin: 0 0 5px; font-size: 15px; letter-spacing: -.04em; }
+    .news-item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .questions { display: grid; gap: 10px; }
+    .question {
+      display: grid; grid-template-columns: 34px 1fr; gap: 11px;
+      align-items: start; padding: 15px; background: var(--white);
+      border: 1px solid var(--line); border-radius: 17px;
+    }
+    .question-num {
+      width: 29px; height: 29px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--gold-pale);
+      color: #8a642c; font-size: 11px; font-weight: 900;
+    }
+    .question p { margin: 2px 0 0; font-size: 13px; font-weight: 650; }
+    .footer {
+      background: var(--navy); color: white; text-align: center;
+      padding: 35px 20px 40px;
+    }
+    .footer-brand { font-size: 18px; font-weight: 900; letter-spacing: .15em; }
+    .footer p { color: #c3ccda; font-size: 11px; margin: 8px 0 0; }
+    .bottom-nav {
+      position: fixed; z-index: 30; bottom: 12px; left: 50%;
+      transform: translateX(-50%); width: min(calc(100% - 28px), 520px);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+      padding: 7px; border-radius: 18px;
+      background: rgba(23,36,59,.96); box-shadow: 0 10px 30px rgba(15,25,42,.25);
+      backdrop-filter: blur(12px);
+    }
+    .bottom-nav a {
+      color: #cbd3df; text-align: center; font-size: 10px;
+      font-weight: 700; padding: 7px 2px; border-radius: 12px;
+    }
+    .bottom-nav a.active { color: #f3d7a4; background: rgba(255,255,255,.1); }
+    @media (min-width: 600px) {
+      .page-shell { min-height: 100vh; }
+    }
+    @media (max-width: 360px) {
+      main { width: calc(100% - 24px); }
+      .song-grid { grid-template-columns: 1fr; }
+      .hero { padding-inline: 18px; }
+      .card { padding: 18px; }
+      .worship-list { padding-inline: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">WOORI <span>HIGH</span></a>
+      <div class="header-date">12월 06일 · 주일</div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">Weekly Online Bulletin</div>
+      <h1>WOORI<br>HIGH.</h1>
+      <div class="church-name">분당우리교회 고등부</div>
+      <div class="hero-title">[사도신경 시리즈 5]<br>사도신경은 나의 신앙고백</div>
+      <div class="service-meta"><b>1부</b> 오전 09:25 &nbsp; <b>2부</b> 오전 11:25<br>서현드림센터 602호</div>
+      <div class="hero-actions">
+        <a class="primary" href="#worship">예배 순서 보기</a>
+        <a href="#scripture">이번 주 말씀</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="scripture">
+      <div class="section-heading">
+        <div><span class="section-kicker">THIS WEEK'S SCRIPTURE</span><h2>이번 주 말씀</h2></div>
+        <span class="section-date">요한복음 5:25–29</span>
+      </div>
+      <div class="card scripture-card">
+        <div class="scripture-ref">요한복음 5장 25–29절</div>
+        <div class="verse-list">
+          <div class="verse"><span class="verse-num">25</span><span>진실로 진실로 너희에게 이르노니 죽은 자들이 하나님의 아들의 음성을 들을 때가 오나니 곧 이 때라 듣는 자는 살아나리라</span></div>
+          <div class="verse"><span class="verse-num">26</span><span>아버지께서 자기 속에 생명이 있음 같이 아들에게도 생명을 주어 그 속에 있게 하셨고</span></div>
+          <div class="verse"><span class="verse-num">27</span><span>또 인자됨으로 말미암아 심판하는 권한을 주셨느니라</span></div>
+          <div class="verse"><span class="verse-num">28</span><span>이를 놀랍게 여기지 말라 무덤 속에 있는 자가 다 그의 음성을 들을 때가 오나니</span></div>
+          <div class="verse"><span class="verse-num">29</span><span>선한 일을 행한 자는 생명의 부활로, 악한 일을 행한 자는 심판의 부활로 나오리라</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="worship">
+      <div class="section-heading">
+        <div><span class="section-kicker">WORSHIP ORDER</span><h2>이번 주 예배</h2></div>
+        <span class="section-date">12월 06일 주일</span>
+      </div>
+      <div class="card worship-list">
+        <div class="worship-item">
+          <div class="order-number">01</div>
+          <div><div class="item-title">예배로의 부름</div><div class="item-detail">돌로스 임원단</div></div>
+        </div>
+        <div class="worship-item">
+          <div class="order-number">02</div>
+          <div><div class="item-title">찬양</div><div class="item-detail">사랑하는 자여 일어나 함께 가자 / 주를 바라보며</div></div>
+        </div>
+        <div class="worship-item">
+          <div class="order-number">03</div>
+          <div><div class="item-title">대표기도</div><div class="item-detail">1부 2학년 3반 권영민 · 2부 2학년 5반 유현준</div></div>
+        </div>
+        <div class="worship-item">
+          <div class="order-number">04</div>
+          <div><div class="item-title">설교</div><div class="item-detail">요한복음 5장 25–29절 · 양현서 목사</div></div>
+        </div>
+        <div class="worship-item">
+          <div class="order-number">05</div>
+          <div><div class="item-title">광고</div><div class="item-detail">돌로스 임원단</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="songs">
+      <div class="section-heading">
+        <div><span class="section-kicker">SONGS TO WORSHIP TOGETHER</span><h2>이번 주 찬양</h2></div>
+      </div>
+      <div class="song-grid">
+        <div class="song">주를 바라보며</div>
+        <div class="song">사랑하는 자야<br>일어나 함께 가자</div>
+        <div class="song">내 마음을 가득 채운</div>
+        <div class="song">주 품에</div>
+        <div class="song">모든 상황 속에서</div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-heading">
+        <div><span class="section-kicker">DECEMBER 06</span><h2>교회 소식</h2></div>
+      </div>
+      <div class="card news-card">
+        <div class="news-top">WOORI HIGH · NOTICE</div>
+        <article class="news-item">
+          <h3>고등부 정기총회</h3>
+          <p>내년 고등부를 이끌어갈 임원을 선출하는 정기총회가 진행됩니다. 후보 등록과 참여 안내는 예배 중 공지사항을 확인해 주세요.</p>
+        </article>
+        <article class="news-item">
+          <h3>고3 졸업여행</h3>
+          <p>자세한 일정과 안내는 고등부 공지사항을 확인해 주세요.</p>
+        </article>
+        <article class="news-item">
+          <h3>12월 13일 주일 안내</h3>
+          <p>주일 설교 및 청년부 순장과의 만남</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="discussion">
+      <div class="section-heading">
+        <div><span class="section-kicker">DISCUSSION</span><h2>반별 모임 나눔 질문</h2></div>
+      </div>
+      <div class="questions">
+        <div class="question"><span class="question-num">01</span><p>죄를 사하여 주시는 것은 왜 중요한가요?</p></div>
+        <div class="question"><span class="question-num">02</span><p>예수님이 다시 오시면 믿는 사람은 어떻게 되나요?</p></div>
+        <div class="question"><span class="question-num">03</span><p>영생은 무슨 뜻인가요?</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">WOORI HIGH</div>
+    <p>분당우리교회 고등부 온라인 주보</p>
+    <p>예배와 말씀, 찬양과 공동체의 소식을 매주 새롭게 전합니다.</p>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="주보 메뉴">
+    <a href="#scripture">말씀</a>
+    <a href="#worship">예배 순서</a>
+    <a href="#songs">찬양</a>
+    <a href="#news">소식</a>
+  </nav>
+
+  </div>
+  <script>
+    const navLinks = [...document.querySelectorAll('.bottom-nav a')];
+    const sections = ['scripture', 'worship', 'songs', 'news']
+      .map(id => document.getElementById(id));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
